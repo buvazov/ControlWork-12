@@ -16,12 +16,16 @@ const AddRecipeForm = () => {
         image: null as File | null,
     });
 
-    const [errors,setErrors] = useState<{title: string; recipe: string; image: string}>();
+    const [errors,setErrors] = useState<Partial<{
+        title: string;
+        recipe: string;
+        image: string
+    }>>({});
 
     const validate = () => {
         const error: typeof errors = {};
         if (!formData.title.trim()) error.title = "Title is required";
-        if (!formData.recipe.trim()) error?.recipe = "Recipe is required";
+        if (!formData.recipe.trim()) error.recipe = "Recipe is required";
         if (!formData.image) error.image = "Image is required";
         setErrors(error);
         return Object.keys(error).length === 0;

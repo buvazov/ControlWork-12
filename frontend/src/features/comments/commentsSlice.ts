@@ -61,4 +61,8 @@ const commentsSlice = createSlice({
 });
 
 export const {clearComments} = commentsSlice.actions;
+export const {
+    selectComments,
+    selectCommentsLoading,
+} = commentsSlice.selectors;
 export const commentsReducer = commentsSlice.reducer;

@@ -105,7 +105,6 @@ usersRouter.post("/google", async (req, res, next) => {
             token: user.token,
             displayName,
             avatar,
-            role: user.role
         })
     } catch (e) {
         next(e);

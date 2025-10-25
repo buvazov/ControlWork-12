@@ -1,0 +1,1 @@
+export const GOOGLE_CLIENT_ID = '690816767031-q7md88ps87lib7iv8ugca896d6us2d65.apps.googleusercontent.com';

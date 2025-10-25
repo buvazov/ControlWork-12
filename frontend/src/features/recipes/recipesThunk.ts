@@ -12,7 +12,7 @@ export const fetchRecipes = createAsyncThunk<Recipe[]>(
     }
 );
 
-export const fetchRecipesById = createAsyncThunk<Recipe, string>(
+export const fetchRecipeById = createAsyncThunk<Recipe, string>(
     "recipes/fetchById",
     async (id) => {
         const {data} = await axiosApi.get<Recipe>(`/recipes/${id}`);
@@ -44,7 +44,7 @@ export const createRecipe = createAsyncThunk<void, FormData, {state: RootState; 
     }
 );
 
-export const deleteCocktail = createAsyncThunk<void, string, {state: RootState; rejectValue: string}>(
+export const deleteRecipe = createAsyncThunk<void, string, {state: RootState; rejectValue: string}>(
     "recipes/delete",
     async (id, {getState, rejectWithValue}) => {
         try {

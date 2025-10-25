@@ -3,6 +3,8 @@ import cors from 'cors';
 import mongoose from "mongoose";
 import config from "./config";
 import usersRouter from "./routes/usersRouter";
+import recipeRouter from "./routes/recipeRouter";
+import commentsRouter from "./routes/commentsRouter";
 
 const app = express();
 const port = 8000;
@@ -12,6 +14,8 @@ app.use(cors());
 app.use(express.static('public'));
 
 app.use('/users', usersRouter);
+app.use('/recipes', recipeRouter);
+app.use('/', commentsRouter);
 
 const run = async () => {
     await mongoose.connect(config.db);

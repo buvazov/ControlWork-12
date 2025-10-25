@@ -3,12 +3,8 @@ import Recipe from "../models/Recipe";
 import Comment from "../models/Comment";
 import {imagesUpload} from "../multer";
 import auth from "../middleware/auth";
-import {HydratedDocument} from "mongoose";
-import {UserFields} from "../types";
+import {RequestWithUser} from "../types";
 
-export interface RequestWithUser extends Request {
-    user: HydratedDocument<UserFields>;
-}
 
 const recipeRouter = express.Router();
 
@@ -53,18 +49,25 @@ recipeRouter.get("/user/:userId", async (req, res, next) => {
     }
 });
 
-recipeRouter.post("/",auth, imagesUpload.single("image"), async (req, res, next) => {
+recipeRouter.post("/", auth, imagesUpload.single("image"), async (req, res, next) => {
+    const request = req as RequestWithUser;
+
     try {
-        const { title, recipe } = req.body;
-        if (!title || !recipe || !req.file) {
+        const { title, recipe } = request.body;
+
+        if (!title || !recipe || !request.file) {
             return res.status(400).send({ error: "All fields are required" });
         }
 
+        if (!request.user) {
+            return res.status(401).send({ error: "Unauthorized" });
+        }
+
         const newRecipe = new Recipe({
-            user: req.user._id,
+            user: request.user._id,
             title,
             recipe,
-            image: "/images/" + req.file.filename,
+            image: "/images/" + request.file.filename,
         });
 
         await newRecipe.save();
@@ -75,11 +78,13 @@ recipeRouter.post("/",auth, imagesUpload.single("image"), async (req, res, next)
 });
 
 recipeRouter.delete("/:id", auth, async (req, res, next) => {
+    const request = req as RequestWithUser;
+
     try {
-        const recipe = await Recipe.findById(req.params.id);
+        const recipe = await Recipe.findById(request.params.id);
 
         if (!recipe) return res.status(404).send("No recipe found");
-        if (recipe.user.toString() !== req.user._id.toString()) {
+        if (recipe.user.toString() !== request.user._id.toString()) {
             return res.status(403).send("You can delete only your own recipes");
         }
 

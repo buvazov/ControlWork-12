@@ -17,6 +17,33 @@ export interface User {
     displayName: string;
     avatar: string;
 }
+
+export interface Recipe {
+    _id: string;
+    user: {
+        _id: string;
+        username: string;
+        displayName: string;
+        avatar: string;
+    };
+    title: string;
+    recipe: string;
+    image: string;
+    createdAt: string;
+}
+
+export interface Comment {
+    _id: string;
+    recipe: string;
+    user: {
+        _id: string;
+        displayName: string;
+        avatar: string;
+    };
+    text: string;
+    createdAt: string;
+}
+
 export interface ValidationError {
     errors: {
         [key: string]: {

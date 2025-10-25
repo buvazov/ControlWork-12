@@ -1,6 +1,14 @@
 import express from "express";
 import Recipe from "../models/Recipe";
 import Comment from "../models/Comment";
+import {imagesUpload} from "../multer";
+import auth from "../middleware/auth";
+import {HydratedDocument} from "mongoose";
+import {UserFields} from "../types";
+
+export interface RequestWithUser extends Request {
+    user: HydratedDocument<UserFields>;
+}
 
 const recipeRouter = express.Router();
 
@@ -45,3 +53,41 @@ recipeRouter.get("/user/:userId", async (req, res, next) => {
     }
 });
 
+recipeRouter.post("/",auth, imagesUpload.single("image"), async (req, res, next) => {
+    try {
+        const { title, recipe } = req.body;
+        if (!title || !recipe || !req.file) {
+            return res.status(400).send({ error: "All fields are required" });
+        }
+
+        const newRecipe = new Recipe({
+            user: req.user._id,
+            title,
+            recipe,
+            image: "/images/" + req.file.filename,
+        });
+
+        await newRecipe.save();
+        res.status(201).send(newRecipe);
+    } catch (e) {
+        next(e);
+    }
+});
+
+recipeRouter.delete("/:id", auth, async (req, res, next) => {
+    try {
+        const recipe = await Recipe.findById(req.params.id);
+
+        if (!recipe) return res.status(404).send("No recipe found");
+        if (recipe.user.toString() !== req.user._id.toString()) {
+            return res.status(403).send("You can delete only your own recipes");
+        }
+
+        await Recipe.deleteOne({ _id: recipe._id });
+        res.send({message: "Recipe deleted"});
+    } catch (e) {
+        next(e);
+    }
+});
+
+export default recipeRouter;

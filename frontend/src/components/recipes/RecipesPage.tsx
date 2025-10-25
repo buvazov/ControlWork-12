@@ -1,10 +1,10 @@
 import {useNavigate, useParams} from "react-router-dom";
 import {useAppDispatch, useAppSelector} from "../../app/hooks.ts";
-import {selectCurrentRecipe, selectRecipesLoading} from "./recipesSlice.ts";
-import {selectUser} from "../user/usersSlice.ts";
+import {selectCurrentRecipe, selectRecipesLoading} from "../../features/recipes/recipesSlice.ts";
+import {selectUser} from "../../features/user/usersSlice.ts";
 import {useEffect} from "react";
-import {deleteRecipe, fetchRecipeById} from "./recipesThunk.ts";
-import {fetchComments} from "../comments/commentsThunk.ts";
+import {deleteRecipe, fetchRecipeById} from "../../features/recipes/recipesThunk.ts";
+import {fetchComments} from "../../features/comments/commentsThunk.ts";
 import {Box, Button, Card, CardMedia, CircularProgress, Container, Stack, Typography} from "@mui/material";
 
 const RecipesPage = () => {

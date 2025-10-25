@@ -1,9 +1,9 @@
 import {useNavigate, useParams} from "react-router-dom";
 import {useAppDispatch, useAppSelector} from "../../app/hooks.ts";
-import {selectRecipes, selectRecipesLoading} from "./recipesSlice.ts";
-import {selectUser} from "../user/usersSlice.ts";
+import {selectRecipes, selectRecipesLoading} from "../../features/recipes/recipesSlice.ts";
+import {selectUser} from "../../features/user/usersSlice.ts";
 import {useEffect} from "react";
-import {deleteRecipe, fetchUserRecipes} from "./recipesThunk.ts";
+import {deleteRecipe, fetchUserRecipes} from "../../features/recipes/recipesThunk.ts";
 import {Box, Button, Card, CircularProgress, Stack, Typography} from "@mui/material";
 
 const UserRecipes = () => {

@@ -1,8 +1,8 @@
 import {useAppDispatch, useAppSelector} from "../../app/hooks.ts";
-import {selectRecipes, selectRecipesLoading} from "./recipesSlice.ts";
+import {selectRecipes, selectRecipesLoading} from "../../features/recipes/recipesSlice.ts";
 import {useNavigate} from "react-router-dom";
 import {useEffect} from "react";
-import {fetchRecipes} from "./recipesThunk.ts";
+import {fetchRecipes} from "../../features/recipes/recipesThunk.ts";
 import {Box, CircularProgress, Stack, Container, Typography, CardContent, CardActionArea, Card, CardMedia} from "@mui/material"
 
 const RecipesList = () => {

@@ -23,7 +23,7 @@ export const addComment = createAsyncThunk<Comment, {recipeId: string; text: str
             });
             return data;
         } catch (e) {
-            return rejectWithValue("Failed to create recipe");
+            return rejectWithValue("Failed to add comment");
         }
     }
 );
@@ -39,7 +39,7 @@ export const deleteComment = createAsyncThunk<void, string, {state: RootState; r
                 headers: {Authorization: token},
             });
         } catch (e) {
-            return rejectWithValue("Failed to delete cocktail");
+            return rejectWithValue("Failed to delete comment");
         }
     }
 );

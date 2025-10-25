@@ -55,7 +55,7 @@ export const deleteRecipe = createAsyncThunk<void, string, {state: RootState; re
                 headers: {Authorization: token},
             });
         } catch (e) {
-            return rejectWithValue("Failed to delete cocktail");
+            return rejectWithValue("Failed to delete recipe");
         }
     }
 );
